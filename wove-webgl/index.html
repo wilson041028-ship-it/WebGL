@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f0e5">
+  <title>WOVE - Motion Identity</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="./index.html" aria-label="WOVE home">WOVE<span>.</span></a>
+      <p class="project-note">CPC354 <span aria-hidden="true">/</span> TV IDENT</p>
+    </header>
+
+    <section class="workspace" aria-label="Wordmark preview and controls">
+      <section class="stage" id="preview-stage" data-background="paper" aria-label="WOVE preview">
+        <header class="stage-header">
+          <div class="stage-heading">
+            <span class="eyebrow">LIVE PREVIEW</span>
+            <p id="surface-description">Solid / Perspective</p>
+          </div>
+          <div class="stage-actions">
+            <div class="background-options" role="group" aria-label="Preview background">
+              <button type="button" data-background="paper" aria-pressed="true">Paper</button>
+              <button type="button" data-background="dark" aria-pressed="false">Dark</button>
+            </div>
+            <button id="inspect-button" type="button" class="tool-button" aria-pressed="false" aria-controls="gl-canvas">Inspect</button>
+            <button id="fullscreen-button" type="button" class="tool-button" aria-pressed="false">Fullscreen</button>
+          </div>
+        </header>
+
+        <canvas id="gl-canvas" tabindex="0" aria-label="WOVE 3D wordmark" aria-describedby="inspection-hint"></canvas>
+        <p class="inspection-hint" id="inspection-hint">Enable Inspect to rotate and zoom.</p>
+        <output class="zoom-label" id="zoom-value" hidden>100%</output>
+
+        <div class="stage-bottom">
+          <div class="phase-row">
+            <div class="phase-summary"><span class="phase-dot" aria-hidden="true"></span><span id="phase-name">Ready</span></div>
+            <div class="presentation-transport">
+              <button id="stage-play-button" type="button" class="tool-button play-control">Play sequence</button>
+              <button id="stage-reset-button" type="button" class="tool-button">Reset</button>
+            </div>
+            <output id="phase-time">0.0 / 4.5 s</output>
+          </div>
+          <progress id="sequence-progress" value="0" max="1" aria-label="Required animation sequence progress"></progress>
+          <ol class="sequence-steps" aria-label="Animation sequence">
+            <li data-phase="0">Right</li><li data-phase="1">Return</li><li data-phase="2">Left</li><li data-phase="3">Return</li><li data-phase="4">Enlarge</li><li data-phase="5">Idle</li>
+          </ol>
+        </div>
+      </section>
+
+      <aside class="controls" aria-labelledby="controls-title">
+        <header class="controls-heading">
+          <h1 id="controls-title">Motion controls<span>.</span></h1>
+          <p>Set the look, then play the sequence.</p>
+        </header>
+
+        <fieldset class="control-section">
+          <legend>Appearance</legend>
+          <label class="control-label" for="depth">Extrusion depth <output id="depth-value" for="depth">0.35</output></label>
+          <input id="depth" type="range" min="0.1" max="0.8" step="0.01" value="0.35">
+
+          <div class="color-controls">
+            <label class="color-control" for="color-primary">
+              <input id="color-primary" type="color" value="#08bca9">
+              <span>Primary<output id="primary-value" for="color-primary">#08BCA9</output></span>
+            </label>
+            <label class="color-control" for="color-accent">
+              <input id="color-accent" type="color" value="#f1cf3b">
+              <span>Accent<output id="accent-value" for="color-accent">#F1CF3B</output></span>
+            </label>
+          </div>
+
+          <label class="control-label" for="color-mode">Color treatment</label>
+          <select id="color-mode" aria-describedby="color-mode-hint">
+            <option value="solid">Solid</option>
+            <option value="gradient">Across-word gradient</option>
+            <option value="breathe">Soft breathe</option>
+          </select>
+          <p class="field-hint color-mode-hint" id="color-mode-hint">Primary faces with accent details.</p>
+
+          <span class="control-label" id="surface-label">Surface</span>
+          <div class="segmented" role="group" aria-labelledby="surface-label">
+            <button type="button" data-view-mode="solid" aria-pressed="true">Solid</button>
+            <button type="button" data-view-mode="wireframe" aria-pressed="false">Wireframe</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-section">
+          <legend>Motion</legend>
+          <label class="control-label" for="speed">Animation speed <output id="speed-value" for="speed">1.00x</output></label>
+          <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1">
+
+          <label class="control-label" for="motion">After the sequence</label>
+          <select id="motion">
+            <option value="orbit">Orbit &amp; drift</option>
+            <option value="hover">Soft hover</option>
+            <option value="spin">Slow rotation</option>
+          </select>
+          <p class="field-hint">The required rotation and enlargement play first.</p>
+        </fieldset>
+
+        <div class="playback-controls">
+          <button id="play-button" class="button-primary play-control" type="button">Play sequence</button>
+          <button id="reset-button" class="button-reset" type="button" title="Reset the sequence and view; keep appearance settings">Reset</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Loading preview...</p>
+        <p class="keyboard-note"><kbd>Space</kbd> play / pause <span><kbd>R</kbd> reset</span></p>
+        <noscript><p class="status is-error">Enable JavaScript to view the animated wordmark.</p></noscript>
+      </aside>
+    </section>
+
+    <footer class="footer"><span>A wordmark in motion.</span><span>CYAN + YELLOW <i aria-hidden="true"></i></span></footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
